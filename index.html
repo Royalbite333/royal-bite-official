@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <title>Royal Bite — Order & Rewards</title>
+  <style>
+    :root {
+      --bg-img: url("bg.jpg"), url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='22%25' cy='20%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23382208'/%3E%3Cstop offset='55%25' stop-color='%23141414'/%3E%3Cstop offset='100%25' stop-color='%23090909'/%3E%3C/radialGradient%3E%3CradialGradient id='g2' cx='82%25' cy='78%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%232e1208'/%3E%3Cstop offset='100%25' stop-color='%23090909' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23g1)'/%3E%3Crect width='1200' height='800' fill='url(%23g2)'/%3E%3Ccircle cx='240' cy='180' r='160' fill='%23f59e0b' fill-opacity='0.06'/%3E%3Ccircle cx='940' cy='620' r='210' fill='%23ef4444' fill-opacity='0.05'/%3E%3C/svg%3E");
+      --overlay: rgba(10, 10, 10, 0.48);
+      --glass: rgba(18, 18, 18, 0.54);
+      --glass-dark: rgba(24, 24, 24, 0.88);
+      --border: rgba(255, 255, 255, 0.16);
+      --accent-border: rgba(245, 158, 11, 0.65);
+      --text: #ffffff;
+      --muted: #d4d4d4;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.22);
+      --green: #4ade80;
+      --danger: #f87171;
+    }
+
+    body[data-theme="bbq-crimson"] {
+      --overlay: rgba(18, 6, 6, 0.54);
+      --glass: rgba(34, 12, 12, 0.58);
+      --glass-dark: rgba(46, 16, 16, 0.90);
+      --accent-border: rgba(239, 68, 68, 0.7);
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.24);
+    }
+
+    body[data-theme="mono-pro"] {
+      --overlay: rgba(8, 8, 8, 0.58);
+      --glass: rgba(18, 18, 18, 0.58);
+      --glass-dark: rgba(26, 26, 26, 0.90);
+      --accent-border: rgba(255, 255, 255, 0.5);
+      --accent: #ffffff;
+      --accent-soft: rgba(255, 255, 255, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background-color: #0b0b0b;
+      background-image:
+        linear-gradient(var(--overlay), var(--overlay)),
+        var(--bg-img);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding-bottom: 120px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(10, 10, 10, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 60px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.4px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--glass-dark);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 1px solid var(--accent-border);
+      background: #ffffff;
+      color: #0b0b0b;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #ffffff;
+    }
+
+    .btn-ok {
+      background: rgba(74, 222, 128, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+
+    .container { max-width: 760px; margin: 16px auto; padding: 0 16px; }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-title { font-size: 16px; font-weight: 900; color: #ffffff; }
+    .muted { font-size: 12px; color: var(--muted); }
+
+    .bday-banner {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .item-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .item-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .item-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+    }
+    .item-name { font-size: 15px; font-weight: 800; color: #ffffff; }
+    .item-price { font-size: 13px; color: var(--accent); font-weight: 800; margin-top: 2px; }
+
+    .qty-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qty-num { min-width: 22px; text-align: center; font-weight: 900; }
+
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 8px; }
+    input, textarea, select {
+      width: 100%;
+      margin-top: 5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(10, 10, 10, 0.78);
+      color: #ffffff;
+      font-size: 14px;
+    }
+    input[readonly] {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+      text-align: center;
+    }
+    .stat-v { font-size: 16px; font-weight: 900; color: var(--accent); }
+    .stat-l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .offers-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .offer-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .offer-btn.selected {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .offer-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .offer-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 13px; }
+    .offer-pts { color: var(--accent); }
+
+    .list-row {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .st-pending { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    .st-confirmed { background: rgba(74, 222, 128, 0.2); color: #bbf7d0; }
+    .st-rejected { background: rgba(248, 113, 113, 0.2); color: #fecaca; }
+
+    .qr-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(10, 10, 10, 0.72);
+      text-align: center;
+    }
+    .qr-box img {
+      width: 176px;
+      height: 176px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 6px;
+      display: inline-block;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(10, 10, 10, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .err { color: var(--danger); font-size: 12px; font-weight: 700; margin-top: 8px; }
+    .ok { color: var(--green); font-size: 12px; font-weight: 700; margin-top: 8px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body data-theme="royal-gold">
+  <header>
+    <div class="brand-title">&#128081; Royal Bite</div>
+    <button class="btn" id="toggleViewBtn" type="button">Staff Panel</button>
+  </header>
+
+  <main class="container" id="customerView">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Customer Profile (One-Time)</div>
+        <span class="muted" id="lockBadge">Not Locked</span>
+      </div>
+      <p class="muted">Har 500 par +1 point khud add hoga; offer use karne par points khud less honge.</p>
+
+      <div id="setupNumberBox">
+        <label for="phoneInput">Mobile Number (e.g. 03017510228)</label>
+        <input id="phoneInput" type="tel" placeholder="03017510228" />
+
+        <label for="nameInput">Name</label>
+        <input id="nameInput" type="text" placeholder="Your name" />
+
+        <label for="dobInput">Date of Birth</label>
+        <input id="dobInput" type="date" />
+
+        <div class="bday-banner">
+          Aapko aapke birthday par 25% se 30% tak off milega.
+        </div>
+
+        <button class="btn btn-accent" id="saveLockNumberBtn" type="button" style="margin-top:8px;">Save &amp; Lock Profile</button>
+      </div>
+
+      <div id="lockedNumberBox" class="hidden">
+        <label for="lockedPhoneField">Saved Mobile Number (Locked)</label>
+        <input id="lockedPhoneField" type="text" readonly />
+
+        <label for="lockedNameField">Name</label>
+        <input id="lockedNameField" type="text" placeholder="Your name" />
+
+        <label for="lockedDobField">Date of Birth</label>
+        <input id="lockedDobField" type="date" readonly />
+
+        <div class="bday-banner" id="lockedBdayStatus">
+          Aapko aapke birthday par 25% se 30% tak off milega.
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-v" id="ptsBalanceText">0</div>
+            <div class="stat-l">Auto Points</div>
+          </div>
+          <div class="stat">
+            <div class="stat-v" id="earnPtsText">+0</div>
+            <div class="stat-l">500 = 1 Pt</div>
+          </div>
+          <div class="stat">
+            <div class="stat-v" id="ordersCountText">0</div>
+            <div class="stat-l">Confirmed Orders</div>
+          </div>
+        </div>
+      </div>
+      <div id="numMsg" class="err hidden"></div>
+    </div>
+
+    <div id="customerMenuList"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Points &amp; Birthday Offers</div>
+        <span class="muted">Tap to apply / remove</span>
+      </div>
+      <div class="offers-grid" id="offersList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Order Note &amp; WhatsApp</div>
+      <label for="noteInput">Address / Note (Optional)</label>
+      <textarea id="noteInput" rows="2" placeholder="Address ya note likhein"></textarea>
+
+      <div id="orderErr" class="err hidden"></div>
+      <div id="orderOk" class="ok hidden"></div>
+      <button class="btn-primary" id="sendOrderBtn" type="button" style="margin-top:10px;">Submit Order</button>
+    </div>
+  </main>
+
+  <section class="container hidden" id="staffLoginView">
+    <div class="card">
+      <div class="card-title">Staff Login</div>
+      <label for="loginPinInput">Staff PIN / Password</label>
+      <input id="loginPinInput" type="password" placeholder="Enter PIN" />
+      <div id="loginErr" class="err hidden">Ghalat PIN. Dobara try karein.</div>
+      <button class="btn-primary" id="loginBtn" type="button" style="margin-top:10px;">Unlock Staff Panel</button>
+    </div>
+  </section>
+
+  <section class="container hidden" id="staffPanelView">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Total Summary &amp; Full List</div>
+        <button class="btn" id="lockPanelBtn" type="button">Lock</button>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-v" id="sumTotalItems">0</div>
+          <div class="stat-l">Total Items</div>
+        </div>
+        <div class="stat">
+          <div class="stat-v" id="sumTotalOffers">0</div>
+          <div class="stat-l">Total Offers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-v" id="sumTotalOrders">0</div>
+          <div class="stat-l">Total Orders</div>
+        </div>
+      </div>
+      <div class="stats" style="margin-top:8px;">
+        <div class="stat">
+          <div class="stat-v" id="sumTotalCustomers">0</div>
+          <div class="stat-l">Total Customers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-v" id="sumConfirmedSales">0</div>
+          <div class="stat-l">Confirmed Rs.</div>
+        </div>
+        <div class="stat">
+          <div class="stat-v" id="sumActivePoints">0</div>
+          <div class="stat-l">Total Points</div>
+        </div>
+      </div>
+      <div id="totalFullListBreakdown" class="list-row muted"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Orders Queue (Auto Points Engine)</div>
+      <p class="muted">Confirm par har 500 = +1 point aur used points less honge. Reject par auto-reverse hoga. Points manual edit lock hain.</p>
+      <div id="ordersQueueList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">App Theme &amp; Background</div>
+      <label for="themeSelect">App Theme</label>
+      <select id="themeSelect">
+        <option value="royal-gold">Royal Gold</option>
+        <option value="bbq-crimson">BBQ Crimson</option>
+        <option value="mono-pro">Monochrome Pro</option>
+      </select>
+
+      <label for="bgInput">Background Image File / URL</label>
+      <input id="bgInput" type="text" placeholder="bg.jpg or https://..." />
+
+      <button class="btn btn-accent" id="saveThemeBtn" type="button" style="margin-top:8px;">Apply &amp; Save Theme</button>
+      <div id="themeOk" class="ok hidden"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Birthday Discount Setting (25% to 30%)</div>
+      <label for="bdayPercentInput">Birthday Discount % (25 - 30)</label>
+      <input id="bdayPercentInput" type="number" min="25" max="30" step="1" placeholder="25" />
+      <button class="btn btn-accent" id="saveBdayPctBtn" type="button" style="margin-top:8px;">Save Birthday %</button>
+      <div id="bdayPctOk" class="ok hidden"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Points Reward Rules</div>
+      <label for="ruleTitleInput">Reward / Deal Name</label>
+      <input id="ruleTitleInput" type="text" placeholder="e.g. 5 Dumchi Special Deal" />
+
+      <label for="rulePtsInput">Points Used (Less)</label>
+      <input id="rulePtsInput" type="number" min="0" step="1" placeholder="30" />
+
+      <label for="ruleDiscInput">Discount Amount (Rs.)</label>
+      <input id="ruleDiscInput" type="number" min="0" step="1" placeholder="50" />
+
+      <button class="btn btn-accent" id="addRuleBtn" type="button" style="margin-top:8px;">Add Reward Rule</button>
+      <div id="rulesEditorList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Shop, QR Code &amp; Webhook</div>
+      <label for="waNumberInput">Receiving WhatsApp Number</label>
+      <input id="waNumberInput" type="tel" placeholder="03017510228" />
+
+      <label for="webhookUrlInput">Other App Webhook URL (Optional HTTPS)</label>
+      <input id="webhookUrlInput" type="url" placeholder="https://your-other-app.example/order-alert" />
+
+      <button class="btn btn-accent" id="saveSettingsBtn" type="button" style="margin-top:8px;">Save Settings</button>
+      <div id="settingsOk" class="ok hidden"></div>
+
+      <div class="qr-box">
+        <div class="muted" id="qrLinkText" style="margin-bottom:8px; word-break:break-all;"></div>
+        <img id="appQrImg" alt="Royal Bite QR Code" />
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Change Staff PIN / Password</div>
+      <label for="newPinInput">New PIN / Password (min 4 chars)</label>
+      <input id="newPinInput" type="text" placeholder="Naya PIN / password likhein" />
+      <button class="btn btn-accent" id="updatePinBtn" type="button" style="margin-top:8px;">Save New PIN</button>
+      <div id="pinMsg" class="ok hidden"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Add Counter Item</div>
+      <label for="addNameInput">Item Name</label>
+      <input id="addNameInput" type="text" placeholder="e.g. Dumchi" />
+
+      <label for="addPriceInput">Price</label>
+      <input id="addPriceInput" type="number" min="1" step="1" placeholder="50" />
+
+      <label for="addImgInput">Image File / URL</label>
+      <input id="addImgInput" type="text" placeholder="dumchi.jpg or https://..." />
+
+      <button class="btn-primary" id="addItemBtn" type="button" style="margin-top:10px;">Add Item</button>
+    </div>
+
+    <div id="staffItemsList"></div>
+
+    <div class="card">
+      <div class="card-title">Customers Points &amp; Birthday Ledger (Strict Auto)</div>
+      <div id="customersLedgerList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Reset / Initial Data</div>
+      <p class="muted">Yahan se aap orders/customers clear kar sakte hain ya poori app ko initial default state par reset kar sakte hain.</p>
+      <div class="btn-row">
+        <button class="btn btn-danger" id="clearOrdersCustBtn" type="button">Clear Orders &amp; Customers</button>
+        <button class="btn btn-danger" id="resetInitialBtn" type="button">Reset To Initial State</button>
+      </div>
+      <div id="resetMsg" class="ok hidden"></div>
+    </div>
+  </section>
+
+  <div class="bottom-bar" id="bottomBar">
+    <div>
+      <div class="muted" id="barMeta">0 items &bull; Offer: None</div>
+      <div style="font-size:17px; font-weight:900;" id="barTotal">Total: 0</div>
+    </div>
+    <button class="btn" id="clearBtn" type="button">Clear</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "royal_bite_new_v14";
+    const DEFAULT_BG = "bg.jpg";
+    const FALLBACK_BG_SVG = "url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='22%25' cy='20%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23382208'/%3E%3Cstop offset='55%25' stop-color='%23141414'/%3E%3Cstop offset='100%25' stop-color='%23090909'/%3E%3C/radialGradient%3E%3CradialGradient id='g2' cx='82%25' cy='78%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%232e1208'/%3E%3Cstop offset='100%25' stop-color='%23090909' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23g1)'/%3E%3Crect width='1200' height='800' fill='url(%23g2)'/%3E%3Ccircle cx='240' cy='180' r='160' fill='%23f59e0b' fill-opacity='0.06'/%3E%3Ccircle cx='940' cy='620' r='210' fill='%23ef4444' fill-opacity='0.05'/%3E%3C/svg%3E\")";
+    const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="16" fill="#181818"/><text x="60" y="66" text-anchor="middle" fill="#f59e0b" font-size="18" font-family="sans-serif" font-weight="bold">Bite</text></svg>'
+    );
+
+    function normalizeWaNumber(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "923017510228";
+      if (digits.startsWith("0") && digits.length === 11) return "92" + digits.slice(1);
+      return digits;
+    }
+
+    function cleanPhone(val) {
+      return String(val || "").replace(/\D/g, "");
+    }
+
+    function clampBdayPercent(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return 25;
+      return Math.min(30, Math.max(25, Math.round(n)));
+    }
+
+    function normalizeTheme(val) {
+      if (val === "bbq-crimson" || val === "mono-pro" || val === "royal-gold") return val;
+      return "royal-gold";
+    }
+
+    function isBirthdayToday(dobStr) {
+      if (!dobStr || !/^\d{4}-\d{2}-\d{2}$/.test(dobStr)) return false;
+      const parts = dobStr.split("-");
+      const bMonth = Number(parts[1]);
+      const bDay = Number(parts[2]);
+      const now = new Date();
+      return (now.getMonth() + 1) === bMonth && now.getDate() === bDay;
+    }
+
+    function getDefaultState() {
+      return {
+        staffPin: "1234",
+        whatsappNumber: "923017510228",
+        theme: "royal-gold",
+        bgImage: DEFAULT_BG,
+        webhookUrl: "",
+        birthdayPercent: 25,
+        activePhone: "",
+        selectedOfferId: "",
+        items: [
+          { id: "tea", name: "Tea", price: 60, image: "tea.jpg", available: true },
+          { id: "bottle", name: "Regular Bottle", price: 90, image: "bottle.jpg", available: true },
+          { id: "dumchi", name: "Dumchi", price: 50, image: "dumchi.jpg", available: true },
+          { id: "boti", name: "Malai Boti", price: 250, image: "boti.jpg", available: true },
+          { id: "leg", name: "Full Leg Pc", price: 450, image: "leg.jpg", available: true }
+        ],
+        offers: [
+          { id: "off-5", title: "Tea @ 39 (was 60)", pointsCost: 5, discountAmount: 21, active: true },
+          { id: "off-10", title: "1 Tea Free", pointsCost: 10, discountAmount: 60, active: true },
+          { id: "off-15", title: "1 Regular Bottle Free", pointsCost: 15, discountAmount: 90, active: true },
+          { id: "off-30", title: "5 Dumchi Special Deal", pointsCost: 30, discountAmount: 50, active: true },
+          { id: "off-50", title: "Malai Boti @ 150 (was 250)", pointsCost: 50, discountAmount: 100, active: true },
+          { id: "off-100", title: "Malai Boti Free", pointsCost: 100, discountAmount: 250, active: true },
+          { id: "off-250", title: "Full Leg Pc @ 350 + 1 Regular Bottle Free", pointsCost: 250, discountAmount: 190, active: true }
+        ],
+        orders: [],
+        customers: {},
+        cart: {}
+      };
+    }
+
+    function loadData() {
+      const base = getDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const p = JSON.parse(raw);
+        return {
+          staffPin: String(p.staffPin || base.staffPin),
+          whatsappNumber: normalizeWaNumber(p.whatsappNumber || base.whatsappNumber),
+          theme: normalizeTheme(p.theme),
+          bgImage: String(p.bgImage || base.bgImage).trim(),
+          webhookUrl: String(p.webhookUrl || "").trim(),
+          birthdayPercent: clampBdayPercent(p.birthdayPercent ?? base.birthdayPercent),
+          activePhone: cleanPhone(p.activePhone || ""),
+          selectedOfferId: String(p.selectedOfferId || ""),
+          items: Array.isArray(p.items) && p.items.length ? p.items : base.items,
+          offers: Array.isArray(p.offers) && p.offers.length ? p.offers : base.offers,
+          orders: Array.isArray(p.orders) ? p.orders : [],
+          customers: p.customers && typeof p.customers === "object" ? p.customers : {},
+          cart: p.cart && typeof p.cart === "object" ? p.cart : {}
+        };
+      } catch {
+        return base;
+      }
+    }
+
+    let appData = loadData();
+    let staffUnlocked = false;
+    let viewMode = "customer";
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch {}
+    }
+
+    function applyVisualTheme() {
+      document.body.setAttribute("data-theme", normalizeTheme(appData.theme));
+      const bg = (appData.bgImage || DEFAULT_BG).replace(/"/g, "");
+      document.documentElement.style.setProperty("--bg-img", `url("${bg}"), ${FALLBACK_BG_SVG}`);
+    }
+
+    function recomputeCustomerPoints(phone) {
+      const cust = appData.customers[phone];
+      if (!cust) return;
+
+      let balance = 0;
+      let confirmedCount = 0;
+
+      for (const ord of appData.orders) {
+        if (ord.phone !== phone) continue;
+        if (ord.status === "confirmed") {
+          const spent = Math.max(0, Number(ord.pointsSpent || 0));
+          const earned = Math.floor(Math.max(0, Number(ord.finalTotal || 0)) / 500);
+          ord.earnedPoints = earned;
+          balance = Math.max(0, balance - spent + earned);
+          confirmedCount += 1;
+        }
+      }
+
+      cust.points = balance;
+      cust.ordersCount = confirmedCount;
+    }
+
+    function getCustomer() {
+      if (!appData.activePhone) return null;
+      return appData.customers[appData.activePhone] || null;
+    }
+
+    function getQty(itemId) {
+      const n = Number(appData.cart[itemId] || 0);
+      return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+    }
+
+    function evaluateOrder() {
+      let subtotal = 0;
+      let totalQty = 0;
+      const lines = [];
+
+      for (const item of appData.items) {
+        const q = item.available ? getQty(item.id) : 0;
+        if (!item.available && appData.cart[item.id]) delete appData.cart[item.id];
+        if (q > 0 && item.available) {
+          const sum = q * Number(item.price);
+          subtotal += sum;
+          totalQty += q;
+          lines.push(`• ${item.name} x${q} = ${sum}`);
+        }
+      }
+
+      const cust = getCustomer();
+      const isBday = Boolean(cust && isBirthdayToday(cust.dob));
+      const isBdaySelected = appData.selectedOfferId === "bday-special";
+      const offer = !isBdaySelected ? appData.offers.find(o => o.id === appData.selectedOfferId && o.active) : null;
+
+      let discount = 0;
+      let pointsSpent = 0;
+      let offerLabel = "None";
+
+      if (isBdaySelected) {
+        if (!isBday || subtotal <= 0) {
+          appData.selectedOfferId = "";
+        } else {
+          const pct = clampBdayPercent(appData.birthdayPercent);
+          discount = Math.min(subtotal, Math.round((subtotal * pct) / 100));
+          offerLabel = `Birthday ${pct}% Off`;
+        }
+      } else if (offer) {
+        const pts = Number(cust ? cust.points || 0 : 0);
+        if (!cust || pts < Number(offer.pointsCost || 0)) {
+          appData.selectedOfferId = "";
+        } else {
+          pointsSpent = Number(offer.pointsCost || 0);
+          discount = subtotal > 0 ? Math.min(subtotal, Math.max(0, Number(offer.discountAmount || 0))) : 0;
+          offerLabel = `-${pointsSpent} pts`;
+        }
+      }
+
+      const finalTotal = Math.max(0, subtotal - discount);
+      const earnedPoints = Math.floor(finalTotal / 500);
+
+      return { totalQty, subtotal, discount, finalTotal, earnedPoints, pointsSpent, offerLabel, lines, offer };
+    }
+
+    function notifyCompanionApp(orderObj) {
+      if (!appData.webhookUrl) return;
+      try {
+        const u = new URL(appData.webhookUrl);
+        if (u.protocol !== "https:") return;
+        fetch(u.toString(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ event: "order_submitted", order: orderObj }),
+          keepalive: true
+        }).catch(() => {});
+      } catch {}
+    }
+
+    function confirmOrder(orderId) {
+      const ord = appData.orders.find(o => o.id === orderId);
+      if (!ord || ord.status === "confirmed") return;
+      const cust = appData.customers[ord.phone];
+      if (!cust) return;
+      if (Number(ord.pointsSpent || 0) > Number(cust.points || 0)) {
+        alert("Customer ke paas is offer ke liye kaafi points nahi hain.");
+        return;
+      }
+      ord.status = "confirmed";
+      recomputeCustomerPoints(ord.phone);
+      saveData();
+      render();
+    }
+
+    function rejectOrder(orderId) {
+      const ord = appData.orders.find(o => o.id === orderId);
+      if (!ord || ord.status === "rejected") return;
+      ord.status = "rejected";
+      recomputeCustomerPoints(ord.phone);
+      saveData();
+      render();
+    }
+
+    function updateQty(itemId, delta) {
+      const item = appData.items.find(i => i.id === itemId);
+      if (!item || !item.available) return;
+      const next = Math.max(0, getQty(itemId) + delta);
+      if (next === 0) delete appData.cart[itemId];
+      else appData.cart[itemId] = next;
+      saveData();
+      render();
+    }
+
+    function renderCustomerBox() {
+      const cust = getCustomer();
+      const lockBadge = document.getElementById("lockBadge");
+      const setupBox = document.getElementById("setupNumberBox");
+      const lockedBox = document.getElementById("lockedNumberBox");
+      const { earnedPoints } = evaluateOrder();
+
+      if (cust) {
+        lockBadge.textContent = "Locked";
+        setupBox.classList.add("hidden");
+        lockedBox.classList.remove("hidden");
+        document.getElementById("lockedPhoneField").value = cust.phone;
+        document.getElementById("lockedNameField").value = cust.name || "";
+        document.getElementById("lockedDobField").value = cust.dob || "";
+
+        const bdayEl = document.getElementById("lockedBdayStatus");
+        const pct = clampBdayPercent(appData.birthdayPercent);
+        if (isBirthdayToday(cust.dob)) {
+          bdayEl.textContent = `Aaj aapka birthday hai! Aapko ${pct}% birthday off mil raha hai (25%–30% offer active).`;
+        } else {
+          bdayEl.textContent = `Aapko aapke birthday par 25% se 30% tak off milega.`;
+        }
+
+        document.getElementById("ptsBalanceText").textContent = String(cust.points || 0);
+        document.getElementById("earnPtsText").textContent = `+${earnedPoints}`;
+        document.getElementById("ordersCountText").textContent = String(cust.ordersCount || 0);
+      } else {
+        lockBadge.textContent = "Not Locked";
+        setupBox.classList.remove("hidden");
+        lockedBox.classList.add("hidden");
+      }
+    }
+
+    function renderMenu() {
+      const wrap = document.getElementById("customerMenuList");
+      wrap.innerHTML = "";
+
+      for (const item of appData.items) {
+        const q = item.available ? getQty(item.id) : 0;
+        const card = document.createElement("div");
+        card.className = "card item-row";
+
+        const left = document.createElement("div");
+        left.className = "item-left";
+
+        const img = document.createElement("img");
+        img.className = "item-img";
+        img.src = item.image || FALLBACK_IMG;
+        img.alt = item.name;
+        img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMG; };
+
+        const info = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "item-name";
+        title.textContent = item.name;
+
+        const price = document.createElement("div");
+        price.className = "item-price";
+        price.textContent = `Rs. ${item.price}`;
+
+        info.append(title, price);
+        left.append(img, info);
+
+        const ctrl = document.createElement("div");
+        ctrl.className = "qty-controls";
+
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.className = "qty-btn";
+        minus.textContent = "−";
+        minus.disabled = !item.available || q === 0;
+        minus.addEventListener("click", () => updateQty(item.id, -1));
+
+        const num = document.createElement("span");
+        num.className = "qty-num";
+        num.textContent = String(q);
+
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.className = "qty-btn";
+        plus.textContent = "+";
+        plus.disabled = !item.available;
+        plus.addEventListener("click", () => updateQty(item.id, 1));
+
+        ctrl.append(minus, num, plus);
+        card.append(left, ctrl);
+        wrap.appendChild(card);
+      }
+    }
+
+    function renderOffers() {
+      const wrap = document.getElementById("offersList");
+      wrap.innerHTML = "";
+      const cust = getCustomer();
+      const userPts = Number(cust ? cust.points || 0 : 0);
+      const isBday = Boolean(cust && isBirthdayToday(cust.dob));
+      const pct = clampBdayPercent(appData.birthdayPercent);
+
+      const bdayBtn = document.createElement("button");
+      bdayBtn.type = "button";
+      const bdaySelected = appData.selectedOfferId === "bday-special";
+      bdayBtn.className = "offer-btn" + (bdaySelected ? " selected" : "");
+      bdayBtn.disabled = !isBday;
+      bdayBtn.innerHTML = `
+        <div class="offer-top">
+          <span>Birthday Special Off (${pct}% Off • 25%–30% Range)</span>
+          <span class="offer-pts">0 pts</span>
+        </div>
+        <div class="muted">${!cust ? "Pehle number aur DOB lock karein" : isBday ? (bdaySelected ? "Birthday off applied (tap to remove)" : "Aaj aapka birthday hai — tap kar ke apply karein") : "Aapko aapke birthday par 25% se 30% tak off milega."}</div>
+      `;
+      bdayBtn.addEventListener("click", () => {
+        if (!isBday) return;
+        appData.selectedOfferId = appData.selectedOfferId === "bday-special" ? "" : "bday-special";
+        saveData();
+        render();
+      });
+      wrap.appendChild(bdayBtn);
+
+      for (const off of appData.offers.filter(o => o.active)) {
+        const cost = Number(off.pointsCost || 0);
+        const eligible = Boolean(cust) && userPts >= cost;
+        const selected = appData.selectedOfferId === off.id;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "offer-btn" + (selected ? " selected" : "");
+        btn.disabled = !eligible;
+        btn.innerHTML = `
+          <div class="offer-top">
+            <span>${off.title} (Off Rs. ${off.discountAmount})</span>
+            <span class="offer-pts">Less ${cost} pts</span>
+          </div>
+          <div class="muted">${!cust ? "Pehle number lock karein" : eligible ? (selected ? "Applied (tap to remove)" : "Available") : `${cost - userPts} pts aur chahiye`}</div>
+        `;
+
+        btn.addEventListener("click", () => {
+          appData.selectedOfferId = appData.selectedOfferId === off.id ? "" : off.id;
+          saveData();
+          render();
+        });
+
+        wrap.appendChild(btn);
+      }
+    }
+
+    function renderBar() {
+      const { totalQty, finalTotal, offerLabel } = evaluateOrder();
+      document.getElementById("barMeta").textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"} • Offer: ${offerLabel}`;
+      document.getElementById("barTotal").textContent = `Total: ${finalTotal}`;
+    }
+
+    function renderStaff() {
+      if (!staffUnlocked) return;
+
+      const custKeys = Object.keys(appData.customers);
+      for (const ph of custKeys) recomputeCustomerPoints(ph);
+
+      const confirmedOrders = appData.orders.filter(o => o.status === "confirmed");
+      const confirmedSales = confirmedOrders.reduce((acc, o) => acc + Number(o.finalTotal || 0), 0);
+      const totalPointsAll = custKeys.reduce((acc, k) => acc + Number(appData.customers[k].points || 0), 0);
+
+      document.getElementById("sumTotalItems").textContent = String(appData.items.length);
+      document.getElementById("sumTotalOffers").textContent = String(appData.offers.length);
+      document.getElementById("sumTotalOrders").textContent = String(appData.orders.length);
+      document.getElementById("sumTotalCustomers").textContent = String(custKeys.length);
+      document.getElementById("sumConfirmedSales").textContent = String(confirmedSales);
+      document.getElementById("sumActivePoints").textContent = String(totalPointsAll);
+
+      const itemNames = appData.items.map(i => `${i.name} (Rs.${i.price})`).join(", ");
+      const offerNames = appData.offers.map(o => `${o.title} [${o.pointsCost} pts]`).join(" • ");
+      document.getElementById("totalFullListBreakdown").innerHTML = `
+        <div><strong>Items List:</strong> ${itemNames || "None"}</div>
+        <div style="margin-top:4px;"><strong>Offers List:</strong> ${offerNames || "None"}</div>
+      `;
+
+      document.getElementById("themeSelect").value = normalizeTheme(appData.theme);
+      document.getElementById("bgInput").value = appData.bgImage;
+      document.getElementById("bdayPercentInput").value = String(clampBdayPercent(appData.birthdayPercent));
+      document.getElementById("waNumberInput").value = appData.whatsappNumber;
+      document.getElementById("webhookUrlInput").value = appData.webhookUrl;
+
+      const liveUrl = window.location.href.split("?")[0];
+      document.getElementById("qrLinkText").textContent = liveUrl;
+      document.getElementById("appQrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(liveUrl);
+
+      const qWrap = document.getElementById("ordersQueueList");
+      qWrap.innerHTML = "";
+      if (!appData.orders.length) {
+        qWrap.innerHTML = `<div class="muted" style="margin-top:8px;">Abhi koi order nahi aaya.</div>`;
+      } else {
+        for (const ord of appData.orders.slice().reverse()) {
+          const row = document.createElement("div");
+          row.className = "list-row";
+          const stClass = ord.status === "confirmed" ? "st-confirmed" : ord.status === "rejected" ? "st-rejected" : "st-pending";
+          row.innerHTML = `
+            <div class="card-head">
+              <div><strong>${ord.phone}</strong> ${ord.name ? `(${ord.name})` : ""}</div>
+              <span class="status-pill ${stClass}">${ord.status.toUpperCase()}</span>
+            </div>
+            <div class="muted">${ord.itemsText}</div>
+            <div class="muted">Total: Rs. ${ord.finalTotal} • Auto Earn: +${ord.earnedPoints} pts • Auto Less: -${ord.pointsSpent} pts</div>
+          `;
+
+          const btns = document.createElement("div");
+          btns.className = "btn-row";
+
+          const confBtn = document.createElement("button");
+          confBtn.type = "button";
+          confBtn.className = "btn btn-ok";
+          confBtn.textContent = "Confirm Order";
+          confBtn.disabled = ord.status === "confirmed";
+          confBtn.addEventListener("click", () => confirmOrder(ord.id));
+
+          const rejBtn = document.createElement("button");
+          rejBtn.type = "button";
+          rejBtn.className = "btn btn-danger";
+          rejBtn.textContent = "Reject & Auto-Reverse";
+          rejBtn.disabled = ord.status === "rejected";
+          rejBtn.addEventListener("click", () => rejectOrder(ord.id));
+
+          btns.append(confBtn, rejBtn);
+          row.appendChild(btns);
+          qWrap.appendChild(row);
+        }
+      }
+
+      const rWrap = document.getElementById("rulesEditorList");
+      rWrap.innerHTML = "";
+      for (const off of appData.offers) {
+        const box = document.createElement("div");
+        box.className = "list-row";
+        box.innerHTML = `
+          <div><strong>${off.title}</strong></div>
+          <div class="muted">Points Less: <strong>${off.pointsCost}</strong> • Off: <strong>Rs. ${off.discountAmount}</strong> • ${off.active ? "Active" : "Off"}</div>
+        `;
+        const btns = document.createElement("div");
+        btns.className = "btn-row";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-accent";
+        editBtn.textContent = "Edit Rule";
+        editBtn.addEventListener("click", () => {
+          const t = prompt("Reward title:", off.title);
+          if (t === null || !t.trim()) return;
+          const p = prompt("Points less:", String(off.pointsCost));
+          if (p === null) return;
+          const d = prompt("Discount Rs.:", String(off.discountAmount));
+          if (d === null) return;
+          const pn = Number(p), dn = Number(d);
+          if (!Number.isFinite(pn) || pn < 0 || !Number.isFinite(dn) || dn < 0) return;
+          off.title = t.trim();
+          off.pointsCost = Math.round(pn);
+          off.discountAmount = Math.round(dn);
+          saveData();
+          render();
+        });
+
+        const togBtn = document.createElement("button");
+        togBtn.type = "button";
+        togBtn.className = "btn";
+        togBtn.textContent = off.active ? "Disable" : "Enable";
+        togBtn.addEventListener("click", () => {
+          off.active = !off.active;
+          if (!off.active && appData.selectedOfferId === off.id) appData.selectedOfferId = "";
+          saveData();
+          render();
+        });
+
+        btns.append(editBtn, togBtn);
+        box.appendChild(btns);
+        rWrap.appendChild(box);
+      }
+
+      const itemsWrap = document.getElementById("staffItemsList");
+      itemsWrap.innerHTML = "";
+      for (const it of appData.items) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="item-row">
+            <div class="item-left">
+              <img class="item-img" src="${it.image || FALLBACK_IMG}" alt="${it.name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" />
+              <div>
+                <div class="item-name">${it.name}</div>
+                <div class="item-price">Rs. ${it.price} • ${it.available ? "Available" : "Sold Out"}</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const row = document.createElement("div");
+        row.className = "btn-row";
+
+        const prBtn = document.createElement("button");
+        prBtn.type = "button";
+        prBtn.className = "btn btn-accent";
+        prBtn.textContent = "Edit Price";
+        prBtn.addEventListener("click", () => {
+          const val = prompt(`${it.name} ki nayi price:`, String(it.price));
+          if (val === null) return;
+          const n = Number(val);
+          if (!Number.isFinite(n) || n <= 0) return;
+          it.price = Math.round(n);
+          saveData();
+          render();
+        });
+
+        const avBtn = document.createElement("button");
+        avBtn.type = "button";
+        avBtn.className = "btn";
+        avBtn.textContent = it.available ? "Mark Sold Out" : "Mark Available";
+        avBtn.addEventListener("click", () => {
+          it.available = !it.available;
+          if (!it.available) delete appData.cart[it.id];
+          saveData();
+          render();
+        });
+
+        row.append(prBtn, avBtn);
+        card.appendChild(row);
+        itemsWrap.appendChild(card);
+      }
+
+      const cWrap = document.getElementById("customersLedgerList");
+      cWrap.innerHTML = "";
+      if (!custKeys.length) {
+        cWrap.innerHTML = `<div class="muted" style="margin-top:8px;">Abhi koi customer record nahi hai.</div>`;
+      } else {
+        for (const ph of custKeys) {
+          const c = appData.customers[ph];
+          const div = document.createElement("div");
+          div.className = "list-row";
+          div.innerHTML = `
+            <div><strong>${c.phone}</strong> ${c.name ? `• ${c.name}` : ""} ${c.dob ? `• DOB: ${c.dob}` : ""}</div>
+            <div class="muted">Auto Points: <strong>${c.points || 0}</strong> • Confirmed Orders: ${c.ordersCount || 0} (No Manual Edit)</div>
+          `;
+          cWrap.appendChild(div);
+        }
+      }
+    }
+
+    function renderViews() {
+      const custV = document.getElementById("customerView");
+      const loginV = document.getElementById("staffLoginView");
+      const staffV = document.getElementById("staffPanelView");
+      const toggleBtn = document.getElementById("toggleViewBtn");
+      const bar = document.getElementById("bottomBar");
+
+      if (viewMode === "customer") {
+        custV.classList.remove("hidden");
+        loginV.classList.add("hidden");
+        staffV.classList.add("hidden");
+        bar.classList.remove("hidden");
+        toggleBtn.textContent = "Staff Panel";
+      } else {
+        custV.classList.add("hidden");
+        bar.classList.add("hidden");
+        toggleBtn.textContent = "Customer View";
+        if (staffUnlocked) {
+          loginV.classList.add("hidden");
+          staffV.classList.remove("hidden");
+        } else {
+          loginV.classList.remove("hidden");
+          staffV.classList.add("hidden");
+        }
+      }
+    }
+
+    function render() {
+      applyVisualTheme();
+      renderViews();
+      renderCustomerBox();
+      renderMenu();
+      renderOffers();
+      renderBar();
+      renderStaff();
+    }
+
+    document.getElementById("toggleViewBtn").addEventListener("click", () => {
+      viewMode = viewMode === "customer" ? "staff" : "customer";
+      document.getElementById("loginErr").classList.add("hidden");
+      render();
+    });
+
+    document.getElementById("saveLockNumberBtn").addEventListener("click", () => {
+      const phone = cleanPhone(document.getElementById("phoneInput").value);
+      const name = document.getElementById("nameInput").value.trim();
+      const dob = document.getElementById("dobInput").value.trim();
+      const msg = document.getElementById("numMsg");
+
+      if (phone.length < 10) {
+        msg.textContent = "Kam az kam 10 digits ka valid mobile number likhein.";
+        msg.classList.remove("hidden");
+        return;
+      }
+      if (!name) {
+        msg.textContent = "Apna name likhein.";
+        msg.classList.remove("hidden");
+        return;
+      }
+      if (!dob) {
+        msg.textContent = "Apni date of birth select karein.";
+        msg.classList.remove("hidden");
+        return;
+      }
+
+      msg.classList.add("hidden");
+      if (!appData.customers[phone]) {
+        appData.customers[phone] = { phone, name, dob, points: 0, ordersCount: 0 };
+      } else {
+        appData.customers[phone].name = name;
+        if (!appData.customers[phone].dob) appData.customers[phone].dob = dob;
+      }
+      appData.activePhone = phone;
+      recomputeCustomerPoints(phone);
+      saveData();
+      render();
+    });
+
+    document.getElementById("lockedNameField").addEventListener("change", (e) => {
+      const cust = getCustomer();
+      if (!cust) return;
+      cust.name = e.target.value.trim();
+      saveData();
+      renderStaff();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      appData.cart = {};
+      appData.selectedOfferId = "";
+      saveData();
+      render();
+    });
+
+    document.getElementById("sendOrderBtn").addEventListener("click", () => {
+      const errEl = document.getElementById("orderErr");
+      const okEl = document.getElementById("orderOk");
+      errEl.classList.add("hidden");
+      okEl.classList.add("hidden");
+
+      const cust = getCustomer();
+      if (!cust) {
+        errEl.textContent = "Pehle apna mobile number, name aur date of birth save aur lock karein.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const { totalQty, subtotal, discount, finalTotal, earnedPoints, pointsSpent, offerLabel, lines } = evaluateOrder();
+      if (totalQty === 0) {
+        errEl.textContent = "Kam az kam ek item add karein.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const wa = normalizeWaNumber(appData.whatsappNumber);
+      const note = document.getElementById("noteInput").value.trim();
+
+      const orderRecord = {
+        id: "ord-" + Date.now(),
+        phone: cust.phone,
+        name: cust.name || "",
+        dob: cust.dob || "",
+        itemsText: lines.join(" | "),
+        subtotal,
+        discount,
+        finalTotal,
+        earnedPoints,
+        pointsSpent,
+        offerTitle: offerLabel,
+        note,
+        status: "pending",
+        createdAt: new Date().toLocaleString()
+      };
+
+      appData.orders.push(orderRecord);
+      appData.selectedOfferId = "";
+      appData.cart = {};
+      saveData();
+      render();
+      notifyCompanionApp(orderRecord);
+
+      okEl.textContent = "Order submit ho gaya. Confirm hone par points khud add/less honge.";
+      okEl.classList.remove("hidden");
+
+      const msgLines = [
+        "*Royal Bite — New Order*",
+        `Order ID: ${orderRecord.id}`,
+        `Customer: ${cust.name || "Guest"} (${cust.phone})`,
+        ...(cust.dob ? [`DOB: ${cust.dob}`] : []),
+        ...lines,
+        `Total: ${finalTotal}`,
+        ...(discount > 0 ? [`Offer (${offerLabel}): -${discount}`] : []),
+        `500 = 1 Pt Earn: +${earnedPoints} | Offer Less: -${pointsSpent} pts`
+      ];
+      if (note) msgLines.push(`Note: ${note}`);
+
+      const url = `https://wa.me/${wa}?text=${encodeURIComponent(msgLines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const pin = document.getElementById("loginPinInput").value.trim();
+      if (pin === appData.staffPin) {
+        staffUnlocked = true;
+        document.getElementById("loginPinInput").value = "";
+        document.getElementById("loginErr").classList.add("hidden");
+        render();
+      } else {
+        document.getElementById("loginErr").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("lockPanelBtn").addEventListener("click", () => {
+      staffUnlocked = false;
+      viewMode = "customer";
+      render();
+    });
+
+    document.getElementById("saveThemeBtn").addEventListener("click", () => {
+      appData.theme = normalizeTheme(document.getElementById("themeSelect").value);
+      const bg = document.getElementById("bgInput").value.trim();
+      if (bg) appData.bgImage = bg;
+      saveData();
+      render();
+      const ok = document.getElementById("themeOk");
+      ok.textContent = "Theme & background saved.";
+      ok.classList.remove("hidden");
+      setTimeout(() => ok.classList.add("hidden"), 2500);
+    });
+
+    document.getElementById("saveBdayPctBtn").addEventListener("click", () => {
+      const pct = clampBdayPercent(document.getElementById("bdayPercentInput").value);
+      appData.birthdayPercent = pct;
+      saveData();
+      render();
+      const ok = document.getElementById("bdayPctOk");
+      ok.textContent = `Birthday discount set to ${pct}% (25%–30% range).`;
+      ok.classList.remove("hidden");
+      setTimeout(() => ok.classList.add("hidden"), 2500);
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      const wa = normalizeWaNumber(document.getElementById("waNumberInput").value);
+      const wh = document.getElementById("webhookUrlInput").value.trim();
+      const ok = document.getElementById("settingsOk");
+
+      appData.whatsappNumber = wa;
+      appData.webhookUrl = wh;
+      saveData();
+      render();
+      ok.textContent = "Settings saved.";
+      ok.classList.remove("hidden");
+      setTimeout(() => ok.classList.add("hidden"), 2500);
+    });
+
+    document.getElementById("updatePinBtn").addEventListener("click", () => {
+      const nextPin = document.getElementById("newPinInput").value.trim();
+      const msg = document.getElementById("pinMsg");
+      if (nextPin.length < 4) {
+        msg.textContent = "PIN / password kam az kam 4 characters ka ho.";
+        msg.className = "err";
+        msg.classList.remove("hidden");
+        return;
+      }
+      appData.staffPin = nextPin;
+      document.getElementById("newPinInput").value = "";
+      saveData();
+      msg.textContent = "Staff PIN / password update ho gaya!";
+      msg.className = "ok";
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    });
+
+    document.getElementById("addRuleBtn").addEventListener("click", () => {
+      const title = document.getElementById("ruleTitleInput").value.trim();
+      const pts = Number(document.getElementById("rulePtsInput").value);
+      const disc = Number(document.getElementById("ruleDiscInput").value);
+      if (!title || !Number.isFinite(pts) || pts < 0 || !Number.isFinite(disc) || disc < 0) {
+        alert("Sahi reward title, points aur discount likhein.");
+        return;
+      }
+      appData.offers.push({
+        id: "rule-" + Date.now(),
+        title,
+        pointsCost: Math.round(pts),
+        discountAmount: Math.round(disc),
+        active: true
+      });
+      document.getElementById("ruleTitleInput").value = "";
+      document.getElementById("rulePtsInput").value = "";
+      document.getElementById("ruleDiscInput").value = "";
+      saveData();
+      render();
+    });
+
+    document.getElementById("addItemBtn").addEventListener("click", () => {
+      const name = document.getElementById("addNameInput").value.trim();
+      const price = Number(document.getElementById("addPriceInput").value);
+      const image = document.getElementById("addImgInput").value.trim();
+      if (!name || !Number.isFinite(price) || price <= 0) {
+        alert("Sahi item name aur price likhein.");
+        return;
+      }
+      appData.items.push({
+        id: "item-" + Date.now(),
+        name,
+        price: Math.round(price),
+        image,
+        available: true
+      });
+      document.getElementById("addNameInput").value = "";
+      document.getElementById("addPriceInput").value = "";
+      document.getElementById("addImgInput").value = "";
+      saveData();
+      render();
+    });
+
+    document.getElementById("clearOrdersCustBtn").addEventListener("click", () => {
+      if (!confirm("Kya aap waqai sab orders aur customers clear karna chahte hain?")) return;
+      appData.orders = [];
+      appData.customers = {};
+      appData.activePhone = "";
+      appData.selectedOfferId = "";
+      saveData();
+      render();
+      const msg = document.getElementById("resetMsg");
+      msg.textContent = "Orders aur customers clear ho gaye.";
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    });
+
+    document.getElementById("resetInitialBtn").addEventListener("click", () => {
+      if (!confirm("Kya aap poori app ko initial default settings par reset karna chahte hain?")) return;
+      const fresh = getDefaultState();
+      fresh.staffPin = appData.staffPin;
+      appData = fresh;
+      saveData();
+      render();
+      const msg = document.getElementById("resetMsg");
+      msg.textContent = "App initial state par reset ho gayi.";
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    });
+
+    render();
+  </script>
+</body>
+</html>
